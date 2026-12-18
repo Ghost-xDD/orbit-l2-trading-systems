@@ -1,0 +1,16 @@
+[Unit]
+Description=Mirror N+1 detect (Direct feed; local relay optional)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/mirror
+ExecStart=/var/lib/mirror/run-live.sh
+ExecStartPost=/bin/sh -c 'echo $MAINPID > /var/lib/mirror/detect.pid'
+Restart=always
+RestartSec=20
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

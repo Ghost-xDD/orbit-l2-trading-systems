@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>instant-sniper</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar" id="top-bar">
+    <div class="brand">
+      <h1>instant-sniper</h1>
+      <span class="brand-sub">Instant CREATE · Robinhood</span>
+    </div>
+    <span id="status-word" class="status-word">…</span>
+    <span id="desk-moving" class="desk-moving" hidden>DESK MOVING</span>
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="armed"> Armed</label>
+      <button type="button" id="kill" class="kill">Kill</button>
+      <button type="button" id="unkill">Clear kill</button>
+      <span id="feed-pill" class="pill">feed …</span>
+      <label>Size <input type="number" id="buy-weth" step="0.001" min="0"> ETH</label>
+      <label>Gas <input type="number" id="gas-gwei" step="0.01" min="0"> gwei</label>
+      <label class="token">Token <input type="password" id="admin-token" placeholder="Bearer"></label>
+    </div>
+  </header>
+  <div id="toast" class="toast" hidden></div>
+
+  <section class="ours" aria-label="Our capital">
+    <div class="section-kicker">Our capital · we sign these</div>
+    <h2>Hot wallet &amp; Instant swapper</h2>
+    <div class="card-row" id="wallet-row"></div>
+  </section>
+
+  <section class="theirs" aria-label="Their desk">
+    <div class="desk-head">
+      <div>
+        <div class="section-kicker">Their desk · watch only · never ours</div>
+        <h2>Hubs</h2>
+      </div>
+      <label class="toggle"><input type="checkbox" id="auto-arm" checked> Auto-arm drips</label>
+    </div>
+    <p class="desk-hint">Fat drip ≥8 ETH → Instant sender. Mid drip → leftover watch → next sender.</p>
+    <div class="card-row" id="desk-strip"></div>
+  </section>
+
+  <section class="paste-bar">
+    <input type="text" id="paste-sender" placeholder="Paste Instant sender 0x…" spellcheck="false" autocomplete="off">
+    <button type="button" id="watch-arm" class="primary">Watch &amp; arm</button>
+    <button type="button" id="watch-only">Watch only</button>
+    <span id="paste-msg"></span>
+  </section>
+
+  <section class="strip" id="today-strip">
+    <span>Realized <b id="realized">—</b></span>
+    <span>Unrealized <b id="unrealized">—</b></span>
+    <span>WR <b id="win-rate">—</b></span>
+    <span>Buys <b id="buys">—</b></span>
+    <span>Fails <b id="buy-fails">—</b></span>
+    <span>Misses <b id="detect-misses">—</b></span>
+  </section>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Firing (Instant CREATE)</h2>
+        <button type="button" id="add-sender">Add sender</button>
+      </div>
+      <table id="senders-table">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Source</th>
+            <th>On</th>
+            <th>Buy ETH</th>
+            <th>Gas</th>
+            <th>Mode</th>
+            <th>Last</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Watching leftover</h2>
+      <table id="hoppers-table">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Via</th>
+            <th>Drip ETH</th>
+            <th>Since</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Open</h2>
+      <table id="positions-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Sender</th>
+            <th>Mark</th>
+            <th>Legs</th>
+            <th>PnL (ETH)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Tape</h2>
+      <table id="tape-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Token</th>
+            <th>Venue</th>
+            <th>PnL</th>
+            <th>Hold</th>
+            <th>Why</th>
+            <th>Tx</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Desk log</h2>
+      <ul id="event-log" class="event-log"></ul>
+    </section>
+  </main>
+
+  <dialog id="exit-modal">
+    <form method="dialog" id="exit-form">
+      <h3>Exit profile — <code id="exit-addr"></code></h3>
+      <textarea id="exit-json" rows="14" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button type="button" id="exit-cancel">Cancel</button>
+        <button type="submit" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sender-modal">
+    <form method="dialog" id="sender-form">
+      <h3 id="sender-modal-title">Add sender</h3>
+      <label>Address <input type="text" id="sender-address" required placeholder="0x…"></label>
+      <label><input type="checkbox" id="sender-enabled" checked> Enabled</label>
+      <label>Buy ETH <input type="number" id="sender-buy" step="0.001" min="0" value="0.05"></label>
+      <label>Gas gwei <input type="number" id="sender-gas" step="0.01" min="0" placeholder="default"></label>
+      <label>Mode
+        <select id="sender-mode">
+          <option value="hybrid" selected>hybrid</option>
+          <option value="scalp">scalp</option>
+          <option value="trim">trim</option>
+          <option value="runner">runner</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="sender-cancel">Cancel</button>
+        <button type="submit" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="status">—</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

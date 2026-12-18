@@ -1,0 +1,17 @@
+[Unit]
+Description=Memecoin Radar production health probe
+After=docker.service network-online.target radar.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/radar
+EnvironmentFile=/opt/radar/.env
+ExecStart=/usr/bin/python3 /opt/radar/deploy/radar_healthcheck.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/radar-health
+TimeoutStartSec=45

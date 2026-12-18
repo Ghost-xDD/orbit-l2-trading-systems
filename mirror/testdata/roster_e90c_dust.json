@@ -1,0 +1,15 @@
+[
+  {
+    "address": "0xe90c0a6c84125e82b1f8f5f3167953e73338f964",
+    "min_leader_wei": "0",
+    "size_by_asset": {
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "2000000000000000"
+    },
+    "exit_mode": "mirror_proportion",
+    "reentries": true,
+    "match_leader": true,
+    "match_cap_by_asset": {
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "2000000000000000"
+    }
+  }
+]

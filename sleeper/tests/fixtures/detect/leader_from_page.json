@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "timestamp": "2026-08-28T16:10:00.000000Z",
+      "from": {"hash": "0x00fd13758751bc179794e47a97d7237e3c64b6a9", "is_contract": false},
+      "to": {"hash": "0xae60166000000000000000000000000000000001", "is_contract": false},
+      "value": "90000000000000000",
+      "raw_input": "0x",
+      "method": null
+    },
+    {
+      "hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "timestamp": "2026-08-28T16:10:01.000000Z",
+      "from": {"hash": "0x00fd13758751bc179794e47a97d7237e3c64b6a9", "is_contract": false},
+      "to": {"hash": "0x0700000000000000000000000000000000000007", "is_contract": false},
+      "value": "70000000000000000",
+      "raw_input": "0x",
+      "method": null
+    },
+    {
+      "hash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+      "timestamp": "2026-08-28T16:10:02.000000Z",
+      "from": {"hash": "0x00fd13758751bc179794e47a97d7237e3c64b6a9", "is_contract": false},
+      "to": {"hash": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae", "is_contract": true},
+      "value": "100000000000000000",
+      "raw_input": "0xa1f1ce43",
+      "method": "startBridgeTokensViaAcrossV4"
+    },
+    {
+      "hash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+      "timestamp": "2026-08-28T16:10:03.000000Z",
+      "from": {"hash": "0x00fd13758751bc179794e47a97d7237e3c64b6a9", "is_contract": false},
+      "to": {"hash": "0x0291000000000000000000000000000000000291", "is_contract": false},
+      "value": "291000000000000000",
+      "raw_input": "0x",
+      "method": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[package]
+name = "baton"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "baton"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+arc-swap = "1"
+async-trait = "0.1"
+axum = "0.7"
+bs58 = "0.5"
+dotenvy = "0.15"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+solana-sdk = "2"
+sqlx = { package = "sqlx-core", version = "0.8", default-features = false, features = ["migrate", "_rt-tokio"] }
+sqlx-macros = { version = "0.8", default-features = false, features = ["migrate", "sqlite", "_rt-tokio"] }
+sqlx-sqlite = { version = "0.8", default-features = false, features = ["bundled", "migrate"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "sync", "net"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures-util = "0.3"
+bincode = "1"
+base64 = "0.22"
+yellowstone-grpc-client = "9.1.0"
+yellowstone-grpc-proto = { version = "9.1.0", default-features = false, features = ["tonic", "tonic-compression"] }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }

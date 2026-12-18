@@ -1,0 +1,56 @@
+{
+ "sigma_curve_buy_db5f": {
+  "tx_hash": "0xdb5f6bcf408da7c3fa198571013a2447801f0f6d07e0d530c547f6f47e317bc3",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "500000000000000000"
+ },
+ "sigma_v4_hook_buy_060e": {
+  "tx_hash": "0x060e84ee55c5d234fe307d03d8edf948521cecfc1255f9c518e93c9f082bb0da",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "1000000000000000000"
+ },
+ "sigma_v3_v4_buy_c8c5": {
+  "tx_hash": "0xc8c505c5d23cb2b7dacf1cedbf4c7affbee49254e58ed446ea52ab92982e5778",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "100000000000000000"
+ },
+ "sigma_v2_buy_db15": {
+  "tx_hash": "0xdb15aad71181cfe0a731a178a38b11721b8e9d6d952bbd126e08ecbf644bd3c5",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "500000000000000000"
+ },
+ "sigma_flap_a200": {
+  "tx_hash": "0xa2000e0e8cb27d82fb42829922cc60b80b57f63a11c0819af24b6136ed4c3ab2",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "200000000000000000"
+ },
+ "sigma_v4_sell_d2c9": {
+  "tx_hash": "0xd2c9cc838c9a575d531c3312ee29b99f226d8a7f8cf1ec7b413c83223dbc7427",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "0"
+ },
+ "sigma_curve_sell_421e": {
+  "tx_hash": "0x421e3ac92848228dc13b68083679adc7a133eface8df5aaaa1eff2ba7324805c",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "0"
+ },
+ "sigma_ca16_two_v3": {
+  "tx_hash": "0xca16e1d9948d89875f3c1108759cd5d0ba803f5d553959b102d76752d5a43aab",
+  "from": "0x80c9faf6ee0538f7a11be306e73b365bb092b56f",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "1000000000000000"
+ },
+ "sigma_live_revert_e2a4": {
+  "tx_hash": "0xe2a4bcdfea05013345f528885f2da557f15bbac91d108e7980faa527af827a62",
+  "from": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+  "to": "0x55c20f86d1aac3282782ab7646e704cdbaf36599",
+  "value": "100000000000000000"
+ }
+}

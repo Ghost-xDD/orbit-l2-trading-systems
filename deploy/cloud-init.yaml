@@ -1,0 +1,53 @@
+#cloud-config
+# EC2 user-data for the radar-core prod box (us-east-1, t4g.small,
+# radar-prod-profile instance profile — see docs/DEPLOYMENT.md).
+# Installs Docker + the AWS CLI, pulls a repo-scoped read-only deploy key and
+# all app secrets from SSM (via the instance profile — no credentials baked
+# into this file or the AMI), clones the private repo over SSH, adds swap
+# (t4g.small is 2GB RAM; the Rust release build can OOM without it), and
+# installs a systemd unit so the stack survives reboots/crashes.
+package_update: true
+packages:
+  - git
+  - python3
+  - unzip
+
+runcmd:
+  # get.docker.com doesn't support Amazon Linux ('amzn') — install from
+  # AL2023's own repo instead, plus the Compose v2 CLI plugin (not packaged
+  # for AL2023) straight from Docker's GitHub releases.
+  - dnf install -y docker
+  - systemctl enable --now docker
+  - mkdir -p /usr/local/lib/docker/cli-plugins
+  - curl -fsSL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-aarch64 -o /usr/local/lib/docker/cli-plugins/docker-compose
+  - chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+  # `docker compose build` needs buildx >= 0.17, which AL2023's bare `docker`
+  # package doesn't include. One runcmd entry, not several — each entry runs
+  # in its own shell, so a $VAR set in one line isn't visible in the next.
+  - >-
+    BUILDX_VER=$(curl -fsSL https://api.github.com/repos/docker/buildx/releases/latest |
+    python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'])") &&
+    curl -fsSL https://github.com/docker/buildx/releases/download/${BUILDX_VER}/buildx-${BUILDX_VER}.linux-arm64
+    -o /usr/local/lib/docker/cli-plugins/docker-buildx &&
+    chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
+  - curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-aarch64.zip" -o /tmp/awscliv2.zip
+  - unzip -q /tmp/awscliv2.zip -d /tmp
+  - /tmp/aws/install
+  - rm -rf /tmp/awscliv2.zip /tmp/aws
+  # 4GB swap: cheap insurance against an OOM-killed `cargo build --release`
+  # (revm + alloy) on this instance's 2GB RAM.
+  - fallocate -l 4G /swapfile
+  - chmod 600 /swapfile
+  - mkswap /swapfile
+  - swapon /swapfile
+  - echo "/swapfile none swap sw 0 0" >> /etc/fstab
+  - mkdir -p /root/.ssh
+  - chmod 700 /root/.ssh
+  - aws ssm get-parameter --region us-east-1 --name /radar/prod/GITHUB_DEPLOY_KEY --with-decryption --query Parameter.Value --output text > /root/.ssh/id_ed25519
+  - chmod 600 /root/.ssh/id_ed25519
+  - ssh-keyscan -t ed25519 github.com >> /root/.ssh/known_hosts
+  - GIT_SSH_COMMAND="ssh -i /root/.ssh/id_ed25519 -o IdentitiesOnly=yes" git clone git@github.com:Ghost-xDD/degen-sniper.git /opt/radar
+  - chmod +x /opt/radar/deploy/*.sh
+  - cp /opt/radar/deploy/radar.service /etc/systemd/system/radar.service
+  - systemctl daemon-reload
+  - systemctl enable --now radar.service

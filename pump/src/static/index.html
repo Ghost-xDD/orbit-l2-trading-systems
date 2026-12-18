@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dormant-pump</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar" id="top-bar">
+    <div class="brand">
+      <h1>dormant-pump</h1>
+      <span class="brand-sub">V3 caf681 · Robinhood</span>
+    </div>
+    <span id="status-word" class="status-word">…</span>
+    <span id="desk-moving" class="desk-moving" hidden>DESK MOVING</span>
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="armed"> Armed</label>
+      <label class="toggle" title="Copy leftover-follow leaders (drip / manual / seed). Off = no copy and no leftover auto-arm."><input type="checkbox" id="copy-leftover" checked> Leftover-follow</label>
+      <label class="toggle" title="Copy Instant callback printers. Off = no copy and no callback auto-arm / fetch / discover."><input type="checkbox" id="copy-callback" checked> Instant callback</label>
+      <label class="toggle" title="When a rail is on, auto-arm new leftover drips and Instant callback printers. Does not copy."><input type="checkbox" id="auto-arm" checked> Auto-arm</label>
+      <button type="button" id="kill" class="kill">Kill</button>
+      <button type="button" id="unkill">Clear kill</button>
+      <label>Size <input type="number" id="buy-weth" step="0.001" min="0"> ETH</label>
+      <label>Gas <input type="number" id="gas-gwei" step="0.01" min="0"> gwei</label>
+      <label class="token">Token <input type="password" id="admin-token" placeholder="Bearer"></label>
+    </div>
+  </header>
+  <div id="toast" class="toast" hidden></div>
+
+  <section class="ours" aria-label="Our capital">
+    <div class="desk-head">
+      <div>
+        <div class="section-kicker">Our capital · we sign these</div>
+        <h2>Hot wallet (V3)</h2>
+      </div>
+      <div id="portfolio-nav" class="port-nav">—</div>
+    </div>
+    <div class="card-row" id="wallet-row"></div>
+  </section>
+
+  <section class="strip" id="today-strip">
+    <span>Realized <b id="realized">—</b></span>
+    <span>Unrealized <b id="unrealized">—</b></span>
+    <span>WR <b id="win-rate">—</b></span>
+    <span>Buys <b id="buys">—</b></span>
+    <span>Fails <b id="buy-fails">—</b></span>
+  </section>
+
+  <nav class="mode-tabs" aria-label="Desk mode">
+    <button type="button" id="tab-btn-leftover" class="mode-tab on" data-tab="leftover">Leftover-follow</button>
+    <button type="button" id="tab-btn-callback" class="mode-tab" data-tab="callback">Instant callback</button>
+  </nav>
+
+  <div id="tab-leftover" class="mode-panel">
+    <section class="theirs" aria-label="Leftover-follow desk">
+      <div class="desk-head">
+        <div>
+          <div class="section-kicker">Leftover-follow · watch only · never ours</div>
+          <h2>Hubs</h2>
+        </div>
+      </div>
+      <p class="desk-hint">Treasury / leader leftover [3,8) ETH → V3 leader. Leader leftover ≥3 → next hopper. Instant leftover contracts do not live here. ecb429 sprays minions after the leader — do not follow.</p>
+      <div class="card-row" id="hub-row"></div>
+      <details class="drawer" id="other-bags">
+        <summary>Other watched bags</summary>
+        <div class="card-row" id="other-hub-row"></div>
+      </details>
+    </section>
+
+    <section class="paste-bar">
+      <input type="text" id="paste-leader" placeholder="Paste leftover-follow leader 0x…" spellcheck="false" autocomplete="off">
+      <button type="button" id="watch-arm" class="primary">Watch &amp; arm</button>
+      <button type="button" id="watch-only">Watch only</button>
+      <span id="paste-msg"></span>
+    </section>
+
+    <section class="mode-table">
+      <h2>Leftover-follow leaders (copy ≥3 ETH caf681)</h2>
+      <table id="leaders-table">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Source</th>
+            <th>On</th>
+            <th>Size ETH</th>
+            <th>Mode</th>
+            <th>Last</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="mode-table">
+      <h2>Watching leftover</h2>
+      <div id="hopper-groups"></div>
+    </section>
+  </div>
+
+  <div id="tab-callback" class="mode-panel" hidden>
+    <section class="callback-desk" aria-label="Instant callback sinks">
+      <div class="desk-head">
+        <div>
+          <div class="section-kicker">Instant callback · leftover contracts · never treasuries</div>
+          <h2>Sinks</h2>
+        </div>
+      </div>
+      <p class="desk-hint">Leftover contract internally lands [3, 12) ETH on a fresh EOA → auto-arm that printer at 0.0054 scalp. Native ≥15 ETH back to a sink disables that row. Do not paste c0e40 / 6ad or these sinks as leftover-follow hubs.</p>
+      <div class="card-row" id="sink-row"></div>
+    </section>
+
+    <section class="mode-table">
+      <h2>Callback printers (copy ≥1.90 ETH caf681 · 0.0054 scalp)</h2>
+      <div id="callback-groups"></div>
+    </section>
+  </div>
+
+  <main>
+    <section>
+      <h2>Open</h2>
+      <table id="positions-table">
+        <thead>
+            <tr>
+            <th>Token</th>
+            <th>Wallet</th>
+            <th>Leader</th>
+            <th>Mark</th>
+            <th>Legs</th>
+            <th>PnL (ETH)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Tape</h2>
+      <table id="tape-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Token</th>
+            <th>Wallet</th>
+            <th>Leader</th>
+            <th>PnL</th>
+            <th>Hold</th>
+            <th>Why</th>
+            <th>Tx</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Desk log</h2>
+      <ul id="event-log" class="event-log"></ul>
+    </section>
+  </main>
+
+  <footer id="status">—</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

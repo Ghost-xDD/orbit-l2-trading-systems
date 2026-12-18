@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>baton</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">Leftover DBC desk · Solana</div>
+        <h1>baton</h1>
+      </div>
+      <span id="status-word" class="status-word disarmed">DISARMED</span>
+      <div class="ys-health" id="ys-health">
+        <span id="feed-status">FEED —</span>
+        <span id="ys-slot-age">YS —</span>
+        <span id="ys-lag">lag —</span>
+        <span id="ys-target">tgt —</span>
+        <span id="ys-recovery">rec —</span>
+        <span id="ys-queues">q —</span>
+        <span id="ys-gap">gap —</span>
+      </div>
+      <div class="controls">
+        <button type="button" id="arm-button" class="button button-primary">Arm</button>
+        <label class="toggle">Dry-run
+          <input type="checkbox" id="dry-run" checked>
+        </label>
+        <label>Size SOL
+          <input type="number" id="buy-sol" step="0.01" min="0" value="0.05">
+        </label>
+        <label>Jito tip
+          <input type="number" id="jito-tip" step="0.001" min="0" value="0.001">
+        </label>
+        <button type="button" id="kill-toggle" class="button button-kill">Kill</button>
+        <button type="button" id="flatten" class="button button-warn">Flatten all</button>
+        <label class="token-label">Bearer
+          <input type="password" id="admin-token" placeholder="admin token">
+        </label>
+      </div>
+    </header>
+
+    <section class="wallet-row-bar" id="wallet-bar">
+      <span class="wallet-role">wallet</span>
+      <code id="wallet-pk" class="wallet-pk">—</code>
+      <span class="wallet-role">SOL</span>
+      <strong id="wallet-sol" class="wallet-bal">—</strong>
+    </section>
+
+    <section class="pointers-hero">
+      <article class="pointer-card" data-role="launcher">
+        <div class="pointer-role">current launcher</div>
+        <code id="ptr-launcher" class="pointer-addr">—</code>
+        <div class="pointer-override">
+          <input type="text" id="follow-input" placeholder="Paste deployer pubkey" spellcheck="false" autocomplete="off">
+          <button type="button" class="button button-small" id="follow-save">Follow</button>
+        </div>
+      </article>
+      <article class="pointer-card" data-role="drain">
+        <div class="pointer-role">last drain</div>
+        <code id="ptr-drain" class="pointer-addr">—</code>
+        <dl class="pointer-activity">
+          <div><dt>amount</dt><dd id="drain-amount">—</dd></div>
+        </dl>
+      </article>
+      <article class="pointer-card" data-role="pin">
+        <div class="pointer-role">pin</div>
+        <code id="ptr-pin" class="pointer-addr">—</code>
+        <div class="pointer-override">
+          <input type="text" id="pin-input" placeholder="Paste pubkey or empty to unpin" spellcheck="false" autocomplete="off">
+          <button type="button" class="button button-small" id="pin-save">Pin</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="lane-cards" id="lane-cards">
+      <article class="pointer-card" data-lane="leftover_early">
+        <div class="pointer-role">leftover</div>
+        <label class="toggle">Enable
+          <input type="checkbox" id="lane-leftover-enable">
+        </label>
+        <label>Size SOL
+          <input type="number" id="lane-leftover-size" step="0.01" min="0" value="0.05">
+        </label>
+        <button type="button" class="button button-small button-warn" id="lane-leftover-close">Close</button>
+      </article>
+      <article class="pointer-card" data-lane="pack_a">
+        <div class="pointer-role">pack_a</div>
+        <label class="toggle">Enable
+          <input type="checkbox" id="lane-pack-a-enable">
+        </label>
+        <label>Size SOL
+          <input type="number" id="lane-pack-a-size" step="0.01" min="0" value="0.05">
+        </label>
+        <button type="button" class="button button-small button-warn" id="lane-pack-a-close">Close</button>
+      </article>
+      <article class="pointer-card" data-lane="pack_b">
+        <div class="pointer-role">pack_b</div>
+        <label class="toggle">Enable
+          <input type="checkbox" id="lane-pack-b-enable">
+        </label>
+        <label>Size SOL
+          <input type="number" id="lane-pack-b-size" step="0.01" min="0" value="0.05">
+        </label>
+        <button type="button" class="button button-small button-warn" id="lane-pack-b-close">Close</button>
+      </article>
+    </section>
+
+    <section id="pending-row" class="pending-row">
+      <span class="pending-label">pending TTL</span>
+      <div id="pending-list" class="pending-list">—</div>
+    </section>
+
+    <section class="metro-knobs" id="metro-form">
+      <div class="metro-head">Metronome</div>
+      <label>Seatbelt %
+        <input type="number" id="seatbelt-pct" step="1" min="0">
+      </label>
+      <label>Trigger %
+        <input type="number" id="seatbelt-trigger" step="1" min="0">
+      </label>
+      <label>Beat (s)
+        <input type="number" id="metro-secs" step="1" min="1">
+      </label>
+      <label>Peel %
+        <input type="number" id="metro-sell" step="1" min="0">
+      </label>
+      <label>Max peels
+        <input type="number" id="metro-peels" step="1" min="1">
+      </label>
+      <label>Trail %
+        <input type="number" id="trail-pct" step="1" min="0">
+      </label>
+      <label>Hard stop %
+        <input type="number" id="hard-stop" step="1" min="0">
+      </label>
+      <label>Max-hold (min)
+        <input type="number" id="max-hold-min" step="1" min="1">
+      </label>
+      <button type="button" id="exit-save" class="button button-small">Save knobs</button>
+    </section>
+
+    <main class="stage stage-stack">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Armed mints</h2>
+          <span class="hint">GMGN links are UI only</span>
+        </div>
+        <table id="armed-table">
+          <thead>
+            <tr>
+              <th>Mint</th>
+              <th>Launcher</th>
+              <th>Curve</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Open positions</h2>
+        </div>
+        <table id="open-table">
+          <thead>
+            <tr>
+              <th>Lane</th>
+              <th>Mint</th>
+              <th>Pool</th>
+              <th>Entry</th>
+              <th>Mark</th>
+              <th>Remaining</th>
+              <th>Peels</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="panel" id="packs-panel">
+        <div class="panel-head">
+          <h2>Packs</h2>
+        </div>
+        <div id="packs-list" class="packs-list"></div>
+        <div class="packs-add metro-knobs">
+          <label>Pack
+            <select id="packs-id">
+              <option value="pack_a">pack_a</option>
+              <option value="pack_b">pack_b</option>
+            </select>
+          </label>
+          <label>Pair A
+            <input type="text" id="packs-pair-a" spellcheck="false" autocomplete="off">
+          </label>
+          <label>Pair B
+            <input type="text" id="packs-pair-b" spellcheck="false" autocomplete="off">
+          </label>
+          <button type="button" class="button button-small" id="packs-add-pair">Add pair</button>
+          <label>Wallet
+            <input type="text" id="packs-wallet" spellcheck="false" autocomplete="off">
+          </label>
+          <button type="button" class="button button-small" id="packs-add-wallet">Add wallet</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Tape / skips</h2>
+        </div>
+        <table id="tape-table">
+          <thead>
+            <tr>
+              <th>Kind</th>
+              <th>Reason</th>
+              <th>Mint</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer id="status" class="footer">—</footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

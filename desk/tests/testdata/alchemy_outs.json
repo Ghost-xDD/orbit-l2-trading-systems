@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "transfers": [
+      {
+        "category": "external",
+        "from": "0xc715f67de7644ef7ba77e9255f1de86d7daab65d",
+        "to": "0x62a89722b96991a8ce3cf98d877abbccc24208e7",
+        "value": 9.5454,
+        "asset": "ETH",
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "metadata": { "blockTimestamp": "2026-08-13T12:00:00.000Z" }
+      },
+      {
+        "category": "external",
+        "from": "0xc715f67de7644ef7ba77e9255f1de86d7daab65d",
+        "to": "0x1111111111111111111111111111111111111111",
+        "value": 34.0,
+        "asset": "ETH",
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "metadata": { "blockTimestamp": "2026-08-13T12:01:00.000Z" }
+      }
+    ]
+  }
+}

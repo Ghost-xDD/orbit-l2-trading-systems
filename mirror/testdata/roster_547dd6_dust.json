@@ -1,0 +1,20 @@
+[
+  {
+    "address": "0x547dd6e4b0296446837d15776e1d9318ba20824f",
+    "min_leader_wei": "0",
+    "first_buy_wins": true,
+    "reentries": true,
+    "exit_mode": "mirror_proportion",
+    "match_leader": true,
+    "size_by_asset": {
+      "0x0000000000000000000000000000000000000000": "818338927547277",
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "818338927547277",
+      "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168": "2000000"
+    },
+    "match_cap_by_asset": {
+      "0x0000000000000000000000000000000000000000": "818338927547277",
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "818338927547277",
+      "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168": "2000000"
+    }
+  }
+]

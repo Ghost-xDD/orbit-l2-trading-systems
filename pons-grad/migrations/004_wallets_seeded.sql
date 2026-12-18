@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS wallets (
+    address TEXT PRIMARY KEY,
+    seeded INTEGER NOT NULL DEFAULT 0
+);

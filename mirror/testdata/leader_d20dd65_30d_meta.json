@@ -1,0 +1,37 @@
+{
+  "leader": "0xd20dd65c55188862eaa022009102d2438a8691d6",
+  "from_block": 32551620,
+  "n_txs": 3670,
+  "n_swap": 3660,
+  "n_ignore": 10,
+  "n_ur": 0,
+  "n_ur2": 0,
+  "n_gmgn": 3659,
+  "n_caf681": 0,
+  "n_x39": 0,
+  "n_sigma": 0,
+  "by_sel": [
+    [
+      "0x4d819a2a",
+      3659
+    ],
+    [
+      "0x20651d5d",
+      1
+    ]
+  ],
+  "by_to": [
+    [
+      "0x65050a9b7e5075a2ba5ced7b1b64ee66262c40dc",
+      3659
+    ],
+    [
+      "0x3f43479c8536f7ee8180d0f67a050980dc5bc8c8",
+      1
+    ]
+  ],
+  "funding_guess": {
+    "native": 2200,
+    "other": 1460
+  }
+}

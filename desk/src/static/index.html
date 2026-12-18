@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>desk-hopper</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">Rotating treasury desk</div>
+        <h1>desk-hopper</h1>
+      </div>
+      <span id="status-word" class="status-word">DISARMED</span>
+      <div class="controls">
+        <button type="button" id="arm-button" class="button button-primary">Arm</button>
+        <label>Size
+          <input type="number" id="buy-weth" step="0.001" min="0" title="ETH per Instant / Pons v1 buy">
+        </label>
+        <label>Add
+          <input type="number" id="add-weth" step="0.001" min="0" title="ETH for one shooter add">
+        </label>
+        <label>Gas
+          <input type="number" id="gas-gwei" step="0.01" min="0">
+        </label>
+        <label>Hopper TTL
+          <select id="ttl-secs">
+            <option value="21600">6h</option>
+            <option value="43200">12h</option>
+            <option value="86400">24h</option>
+          </select>
+        </label>
+        <label>TP
+          <select id="tp-mode">
+            <option value="hybrid">Hybrid</option>
+            <option value="scalp">Scalp</option>
+            <option value="trim">Trim</option>
+            <option value="runner">Runner</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label>Dump
+          <input type="number" id="dump-threshold" step="1" min="1">
+        </label>
+        <button type="button" id="kill-toggle" class="button button-kill">Kill</button>
+        <label class="token-label">Bearer
+          <input type="password" id="admin-token" placeholder="admin token">
+        </label>
+      </div>
+    </header>
+
+    <section id="wallet-pool" class="wallet-row-bar">—</section>
+
+    <section id="custom-exit" class="custom-exit hidden">
+      <div class="custom-exit-head">Custom TP</div>
+      <div id="custom-exit-legs" class="custom-exit-legs"></div>
+      <button type="button" id="custom-add-leg" class="button button-small">Add leg</button>
+      <div class="custom-exit-knobs">
+        <label>Trail %
+          <input type="number" id="custom-trail" step="1" min="0" title="Empty or 0 = trail off">
+        </label>
+        <label>Hard stop %
+          <input type="number" id="custom-stop" step="1" min="0" title="Empty = off">
+        </label>
+        <label>Max hold (min)
+          <input type="number" id="custom-hold-min" step="1" min="1" title="Empty = off">
+        </label>
+        <label>TP1 timeout (s)
+          <input type="number" id="custom-tp1" step="1" min="1" title="Empty = off">
+        </label>
+      </div>
+    </section>
+
+    <section class="pointers-hero">
+      <article class="pointer-card" data-role="treasury">
+        <div class="pointer-role">treasury</div>
+        <code id="ptr-treasury" class="pointer-addr">—</code>
+        <dl class="pointer-activity">
+          <div><dt>last smash</dt><dd id="treasury-smash">—</dd></div>
+          <div><dt>last 0xea5ef189</dt><dd id="treasury-ea5">—</dd></div>
+          <div><dt>last hopper fund</dt><dd id="treasury-fund">—</dd></div>
+        </dl>
+        <div class="pointer-override">
+          <input type="text" id="override-treasury" placeholder="Paste override 0x…" spellcheck="false" autocomplete="off">
+          <button type="button" class="button button-small" data-override="treasury">Confirm</button>
+        </div>
+      </article>
+      <article class="pointer-card" data-role="operator">
+        <div class="pointer-role">operator</div>
+        <code id="ptr-operator" class="pointer-addr">—</code>
+        <dl class="pointer-activity">
+          <div><dt>last smash</dt><dd id="operator-smash">—</dd></div>
+          <div><dt>last 0xea5ef189</dt><dd id="operator-ea5">—</dd></div>
+          <div><dt>last hopper fund</dt><dd id="operator-fund">—</dd></div>
+        </dl>
+        <div class="pointer-override">
+          <input type="text" id="override-operator" placeholder="Paste override 0x…" spellcheck="false" autocomplete="off">
+          <button type="button" class="button button-small" data-override="operator">Confirm</button>
+        </div>
+      </article>
+      <article class="pointer-card" data-role="helper">
+        <div class="pointer-role">helper</div>
+        <code id="ptr-helper" class="pointer-addr">none</code>
+        <dl class="pointer-activity">
+          <div><dt>last smash</dt><dd id="helper-smash">—</dd></div>
+          <div><dt>last 0xea5ef189</dt><dd id="helper-ea5">—</dd></div>
+          <div><dt>last hopper fund</dt><dd id="helper-fund">—</dd></div>
+        </dl>
+        <div class="pointer-override">
+          <input type="text" id="override-helper" placeholder="Paste override 0x… or empty" spellcheck="false" autocomplete="off">
+          <button type="button" class="button button-small" data-override="helper">Confirm</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="candidate-row" class="candidate-row hidden">
+      <span class="candidate-label">candidate successor</span>
+      <code id="candidate-addr" class="mono">—</code>
+      <span id="candidate-meta" class="muted">unclassified smash ≥10 ETH</span>
+    </section>
+
+    <section class="today-strip">
+      <div><span>Realized</span><strong id="realized">—</strong></div>
+      <div><span>Unrealized</span><strong id="unrealized">—</strong></div>
+      <div><span>WR</span><strong id="win-rate">—</strong></div>
+      <div><span>Buys</span><strong id="buys">—</strong></div>
+      <div><span>Adds</span><strong id="adds">—</strong></div>
+      <div><span>Fails</span><strong id="buy-fails">—</strong></div>
+      <div><span>Dumps</span><strong id="dumps">—</strong></div>
+      <div><span>Detect→submit</span><strong id="submit-ms">—</strong></div>
+      <div><span>Entry Δ</span><strong id="entry-delta">—</strong></div>
+    </section>
+
+    <main class="stage">
+      <section class="panel panel-main">
+        <div class="panel-head">
+          <h2>Hopper arm list</h2>
+          <span class="hint">quiet drops after TTL</span>
+        </div>
+        <div class="paste-bar">
+          <input type="text" id="paste-hopper" placeholder="Paste hopper 0x…" spellcheck="false" autocomplete="off">
+          <button type="button" id="watch-arm" class="button button-primary">Watch &amp; arm</button>
+          <button type="button" id="watch-only" class="button">Watch only</button>
+          <span id="paste-msg" class="hero-msg">—</span>
+        </div>
+        <table id="hoppers-table">
+          <thead>
+            <tr>
+              <th>Hopper</th>
+              <th>Source</th>
+              <th>Last fund</th>
+              <th>Last launch</th>
+              <th>Venue</th>
+              <th>Ticker</th>
+              <th>Size</th>
+              <th>On</th>
+              <th>Quiet</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <aside class="rail">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Open positions</h2>
+          </div>
+          <table id="positions-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Hopper</th>
+                <th>Venue</th>
+                <th>PnL</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent positions</h2>
+          </div>
+          <table id="recent-positions">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Hopper</th>
+                <th>Venue</th>
+                <th>PnL</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Rail tape</h2>
+            <span class="hint">last 50</span>
+          </div>
+          <div id="event-log" class="event-log"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="status" class="footer">—</footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

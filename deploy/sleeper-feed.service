@@ -1,0 +1,23 @@
+[Unit]
+Description=Sleeper Nitro sequencer feed relay (localhost only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Binary extracted from offchainlabs/nitro-node:v3.11.3-beb2108 (relay entrypoint).
+# Install at /usr/local/bin/sleeper-feed-relay. Do not run a named sleeper-feed container.
+# write-timeout defaults to 2s (verified against v3.11.3-beb2108 --help), which
+# kicks the local client during a reconnect catchup burst. 20s absorbs the burst
+# without letting a genuinely dead client pin memory; max-send-queue stays at its
+# 4096 default as the real backstop.
+ExecStart=/usr/local/bin/sleeper-feed-relay --chain.id=4663 --node.feed.input.url=wss://feed.mainnet.chain.robinhood.com,wss://feed.mainnet.chain.robinhood.com --node.feed.output.addr=127.0.0.1 --node.feed.output.port=9642 --node.feed.output.write-timeout=20s
+Restart=always
+RestartSec=15
+AllowedCPUs=2-3
+MemoryMax=512M
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=200
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "messages": [
+    {
+      "sequenceNumber": 25757171,
+      "message": {
+        "message": {
+          "header": {
+            "kind": 3,
+            "sender": "0xa4b000000000000000000073657175656e636572",
+            "blockNumber": 16238523,
+            "timestamp": 1671691403,
+            "requestId": null,
+            "baseFeeL1": null
+          },
+          "l2Msg": "BAL40oKksUiElQL5AISg7rsAgxb6o5SZbYNoIF2DTixsqDpD2xII9GJLG4C4ZAhh6N0AAAAAAAAAAAAAAAC7EQiq1R1VYgL3/oXgvD921hYRyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArAAaAkebuEnSAUvrWVBGTxA7W+ZMNn5uyLlbOH7Nrs0bYOv6AOxQPqAo2UB0Z7vqlugjn+BUl0drDcWejBfDiPEC6jQA=="
+        },
+        "delayedMessagesRead": 354560
+      },
+      "signature": null
+    }
+  ]
+}

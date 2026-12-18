@@ -1,0 +1,14 @@
+[
+  {
+    "address": "0x1111111111111111111111111111111111111111",
+    "min_leader_wei": "2000000000000000",
+    "first_buy_wins": true,
+    "reentries": false,
+    "exit_mode": "mirror_proportion",
+    "match_leader": false,
+    "size_by_asset": {
+      "0x0000000000000000000000000000000000000000": "2000000000000000",
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "2000000000000000"
+    }
+  }
+]

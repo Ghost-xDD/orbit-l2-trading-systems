@@ -1,0 +1,1 @@
+ALTER TABLE senders ADD COLUMN mode TEXT NOT NULL DEFAULT 'custom';

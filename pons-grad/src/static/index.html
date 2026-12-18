@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pons-grad</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast" hidden></div>
+  <header class="bar" id="top-bar">
+    <div class="brand">
+      <h1>pons-grad</h1>
+      <span class="brand-sub">Robinhood</span>
+    </div>
+    <span id="status-word" class="status-word">…</span>
+    <div class="controls">
+      <label class="toggle"><input type="checkbox" id="armed"> Armed</label>
+      <label>Size <input type="number" id="size-eth" step="0.001" min="0"> ETH</label>
+      <label>Gas <input type="number" id="gas-gwei" step="0.01" min="0"> gwei</label>
+      <button type="button" id="kill" class="kill">Kill</button>
+      <button type="button" id="unkill">Clear kill</button>
+      <button type="button" id="flat-all">Flatten all</button>
+      <label>Explorer
+        <select id="explorer-select">
+          <option value="blockscout" selected>Blockscout</option>
+          <option value="rh-scan">RH-scan</option>
+        </select>
+      </label>
+      <label class="token">Bearer <input type="password" id="admin-token" placeholder="admin token"></label>
+    </div>
+  </header>
+
+  <section class="ours" aria-label="Our capital">
+    <div class="section-kicker">Our capital · we sign these</div>
+    <h2>Hot wallets &amp; Grad swapper</h2>
+    <div class="card-row" id="wallet-row"></div>
+  </section>
+
+  <section class="strip" id="today-strip">
+    <div class="metric"><span>Realized</span><strong id="realized">—</strong></div>
+    <div class="metric"><span>Unrealized</span><strong id="unrealized">—</strong></div>
+    <div class="metric"><span>Buys</span><strong id="buys">—</strong></div>
+    <div class="metric"><span>Skips</span><strong id="skips">—</strong></div>
+    <div class="metric"><span>Detect→submit</span><strong id="latency">—</strong></div>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Live grads</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="live-tab-curve" data-tab="curve">Curve <span id="curve-count">0</span></button>
+          <button type="button" role="tab" id="live-tab-grads" data-tab="grads" aria-selected="true">Grads <span id="grads-count">0</span></button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Token</th><th>Pair</th><th>Launched</th><th>Age</th><th>Cache</th><th>Phase</th></tr></thead>
+        <tbody id="grads-body"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Open</h2>
+      <div class="card-row" id="open-row"></div>
+    </section>
+    <section class="panel">
+      <h2>Recent tape</h2>
+      <table>
+        <thead><tr><th>Token</th><th>Wallet</th><th>PnL</th><th>Hold</th><th>Why</th><th>Tx</th></tr></thead>
+        <tbody id="tape-body"></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Skip log</h2>
+      <ul id="skip-log" class="skip-log"></ul>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

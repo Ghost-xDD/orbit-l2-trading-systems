@@ -1,0 +1,19 @@
+[Unit]
+Description=Mirror N+1 read-only dash (localhost only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/mirror
+Environment=MIRROR_DIR=/var/lib/mirror
+Environment=MIRROR_DASH_HOST=127.0.0.1
+Environment=MIRROR_DASH_PORT=8790
+EnvironmentFile=-/var/lib/mirror/dash.env
+ExecStart=/usr/bin/python3 /opt/radar/mirror/dash.py
+Restart=always
+RestartSec=2
+AllowedCPUs=2-3
+
+[Install]
+WantedBy=multi-user.target

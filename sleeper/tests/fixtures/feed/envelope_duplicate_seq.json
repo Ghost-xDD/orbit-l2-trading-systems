@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "messages": [
+    {
+      "sequenceNumber": 48462964,
+      "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "message": {
+        "message": {
+          "header": {
+            "kind": 3,
+            "sender": "0xa4b000000000000000073657175656e636572",
+            "blockNumber": 123456,
+            "timestamp": 1787936689,
+            "requestId": null,
+            "baseFeeL1": null
+          },
+          "l2Msg": "BAL5AVeCEjeCC/mAhAF4dwCDAreglMr2gaZtAgYBNCKXSThj54yVnlyyhxHDeTfggAC45ATkWq8AAAAAAAAAAAAAAAAL19MI+OFjn6uYjfGKgBH0HqytcwAAAAAAAAAAAAAAAFgtrsEAu/VfvC3ZiO76vWjbtmnKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJxAAAAAAAAAAAAAAAABmhpi0akvNHHOWZGx71iim7YZPjQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARw3k34IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACF7MO2/rLH16QYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABoDAQK8vwGky7lTslyvO3ERKLVIuUUjadCpSCc/yFPbwQoH6Zd8vnu0RcP8jekfnyBkolng2MQZoJ0Vzai+/T/sZz"
+        },
+        "delayedMessagesRead": 1
+      },
+      "signature": null
+    },
+    {
+      "sequenceNumber": 48462964,
+      "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "message": {
+        "message": {
+          "header": {
+            "kind": 3,
+            "sender": "0xa4b000000000000000073657175656e636572",
+            "blockNumber": 123456,
+            "timestamp": 1787936689,
+            "requestId": null,
+            "baseFeeL1": null
+          },
+          "l2Msg": "BAL5AVeCEjeCC/mAhAF4dwCDAreglMr2gaZtAgYBNCKXSThj54yVnlyyhxHDeTfggAC45ATkWq8AAAAAAAAAAAAAAAAL19MI+OFjn6uYjfGKgBH0HqytcwAAAAAAAAAAAAAAAFgtrsEAu/VfvC3ZiO76vWjbtmnKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJxAAAAAAAAAAAAAAAABmhpi0akvNHHOWZGx71iim7YZPjQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARw3k34IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACF7MO2/rLH16QYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABoDAQK8vwGky7lTslyvO3ERKLVIuUUjadCpSCc/yFPbwQoH6Zd8vnu0RcP8jekfnyBkolng2MQZoJ0Vzai+/T/sZz"
+        },
+        "delayedMessagesRead": 1
+      },
+      "signature": null
+    }
+  ]
+}

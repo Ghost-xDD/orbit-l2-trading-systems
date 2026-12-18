@@ -1,0 +1,58 @@
+# Rust
+**/target/
+
+# Node / Next.js
+**/node_modules/
+**/.next/
+terminal/next-env.d.ts
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/*.egg-info/
+**/.venv/
+.venv/
+
+# Foundry
+validation/out/
+validation/cache/
+validation/broadcast/
+
+# Secrets & local state
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.wallet.pubkey
+*.pem
+*.key
+
+# Local databases & runtime tapes
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/tape.jsonl
+**/fills.jsonl
+echo-tape.json
+
+# Unbundled large replay corpora & research outputs
+mirror/testdata/receipts/
+mirror/testdata/leader_*_30d.jsonl
+research/**/out/
+research/out/
+research/**/*.json
+research/**/*.jsonl
+research/**/*.csv
+research/**/*.html
+
+# IDE / Agent scratch
+.idea/
+.vscode/
+.cursor/
+.claude/
+.superpowers/
+.worktrees/
+.DS_Store

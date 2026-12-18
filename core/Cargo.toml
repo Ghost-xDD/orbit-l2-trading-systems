@@ -1,0 +1,65 @@
+[package]
+name = "radar-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+alloy = { version = "0.3", features = ["full", "provider-ws", "pubsub"] }
+# `alloydb` = RPC-backed fork DB (pins alloy-provider 0.3, matching our alloy).
+# `dev` exposes the `disable_*` CfgEnv flags used by the honeypot simulation.
+revm = { version = "14", features = ["alloydb", "dev"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "macros", "chrono", "bigdecimal"] }
+axum = { version = "0.7", features = ["ws"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "1"
+dotenvy = "0.15"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+envy = "0.4"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+brotli = "7"
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+
+[[bin]]
+name = "chain_probe"
+path = "src/bin/chain_probe.rs"
+
+[[bin]]
+name = "deploy_swapper"
+path = "src/bin/deploy_swapper.rs"
+
+[[bin]]
+name = "deploy_swapper_v2"
+path = "src/bin/deploy_swapper_v2.rs"
+
+[[bin]]
+name = "deploy_swapper_v4"
+path = "src/bin/deploy_swapper_v4.rs"
+
+[[bin]]
+name = "dust_trade"
+path = "src/bin/dust_trade.rs"
+
+[[bin]]
+name = "fund_swapper"
+path = "src/bin/fund_swapper.rs"
+
+[[bin]]
+name = "wallet_balance"
+path = "src/bin/wallet_balance.rs"
+
+[[bin]]
+name = "sell_dust"
+path = "src/bin/sell_dust.rs"
+
+[dev-dependencies]
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["full"] }
+hex = "0.4"

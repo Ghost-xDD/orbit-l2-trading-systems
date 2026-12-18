@@ -1,0 +1,51 @@
+[project]
+name = "sleeper"
+version = "0.1.0"
+description = "Pons V2 sleeper-copy desk for Robinhood Chain"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic-settings",
+  "httpx",
+  "websockets",
+  "brotli",
+  # Without coincurve, eth-keys falls back to a pure-Python ECDSA backend and
+  # per-tx sender recovery costs ~3.99ms instead of ~0.128ms, which is more CPU
+  # than the chain produces work. See tools/bench_drain.py.
+  "coincurve",
+  "eth-account>=0.11",
+  "eth-abi",
+  "eth-utils",
+  "rlp",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "freezegun",
+  "hypothesis",
+]
+
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-asyncio",
+  "freezegun",
+  "hypothesis",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+    py-modules = ["app", "clock", "detect", "exit", "feed", "fire", "pons", "rpc", "state", "web"]
+packages = ["tools"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_mode = "auto"

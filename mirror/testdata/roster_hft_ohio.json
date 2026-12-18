@@ -1,0 +1,36 @@
+[
+  {
+    "address": "0xd20dd65c55188862eaa022009102d2438a8691d6",
+    "min_leader_wei": "0",
+    "first_buy_wins": true,
+    "reentries": false,
+    "exit_mode": "packed",
+    "match_leader": false,
+    "size_by_asset": {
+      "0x0000000000000000000000000000000000000000": "2100000000000000",
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "2100000000000000"
+    },
+    "match_cap_by_asset": {
+      "0x0000000000000000000000000000000000000000": "2100000000000000",
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73": "2100000000000000"
+    }
+  },
+  {
+    "address": "0x4d9644d05fe2123b4eafa8d7fd31b0ea430726f3",
+    "min_leader_wei": "0",
+    "first_buy_wins": true,
+    "reentries": false,
+    "exit_mode": "packed",
+    "match_leader": false,
+    "size_by_asset": {}
+  },
+  {
+    "address": "0x2fd1887e5d99014cb0b8884f06560ed20d65003d",
+    "min_leader_wei": "0",
+    "first_buy_wins": true,
+    "reentries": false,
+    "exit_mode": "packed",
+    "match_leader": false,
+    "size_by_asset": {}
+  }
+]

@@ -1,0 +1,43 @@
+[package]
+name = "mirror"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "mirror-phase0"
+path = "src/bin/mirror-phase0.rs"
+
+[[bin]]
+name = "mirror-detect"
+path = "src/bin/mirror-detect.rs"
+
+[[bin]]
+name = "mirror-encode"
+path = "src/bin/mirror-encode.rs"
+
+[dependencies]
+alloy = { version = "0.3", features = ["full"] }
+anyhow = "1"
+base64 = "0.22"
+brotli = "7"
+hex = "0.4"
+rayon = "1.10"
+secp256k1 = { version = "0.29", features = ["recovery", "global-context"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+ruint = "=1.12.4"
+enum-ordinalize = "=4.3.0"
+enum-ordinalize-derive = "=4.3.0"
+url = "2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "0.26"
+libc = "0.2"
+
+[dev-dependencies]
+hex = "0.4"
+tempfile = "3"

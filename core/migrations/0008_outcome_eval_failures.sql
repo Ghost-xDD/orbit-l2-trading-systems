@@ -1,0 +1,16 @@
+-- Poison-pill handling for the outcome tracker.
+--
+-- A handful of token contracts hang the re-sim / RPC read on every tick and
+-- trip the per-token hard timeout. Because a failed eval writes no outcome row,
+-- those tokens stay perpetually *unlabelled* — and `launches_due_for_outcome`
+-- ranks unlabelled candidates first — so they get re-selected at top priority
+-- every tick and monopolize the bounded batch, starving the legitimate backlog
+-- (which is why 454 never drained). See `outcomes::run_tracker`.
+--
+-- The fix tracks *consecutive* eval failures per token: `record_outcome_failure`
+-- increments this counter (and stamps `updated_at`, so the tracker's re-check
+-- throttle immediately stops the token from being retried every single tick),
+-- and after a configurable threshold the due-query gives up on it entirely. A
+-- later *successful* eval resets the counter to 0 (see `upsert_outcome`), so a
+-- token that was only failing transiently is fully rehabilitated.
+ALTER TABLE outcomes ADD COLUMN eval_failures INT NOT NULL DEFAULT 0;

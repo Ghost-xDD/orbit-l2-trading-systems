@@ -1,0 +1,11 @@
+[
+  {"symbol": "ZPK", "hit": true, "buy_block": 71275244, "follow_delta": 1},
+  {"symbol": "JOLLY", "hit": false, "buy_block": 71358935, "follow_delta": null},
+  {"symbol": "SI", "hit": false, "buy_block": 71348342, "follow_delta": null},
+  {"symbol": "MuseNews", "hit": false, "buy_block": 71341763, "follow_delta": null},
+  {"symbol": "GC", "hit": false, "buy_block": 71329827, "follow_delta": null},
+  {"symbol": "RHD", "hit": false, "buy_block": 71321467, "follow_delta": null},
+  {"symbol": "Museverse", "hit": false, "buy_block": 71318749, "follow_delta": null},
+  {"symbol": "Museverse", "hit": false, "buy_block": 71311949, "follow_delta": null},
+  {"symbol": "ZPK", "hit": false, "buy_block": 71287509, "follow_delta": null}
+]

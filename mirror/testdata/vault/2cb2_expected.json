@@ -1,0 +1,150 @@
+[
+  {
+    "file": "2cb2_buy_1.bin",
+    "hash": "0x3c31f95b9858f13880ca5566806f5750048605df90cf135492688facab689dcc",
+    "token": "0x6918ecc39996dae959fbb7aab1f6e926f285ebd4",
+    "is_sell": false,
+    "meme_qty": "2091517643651857630242242",
+    "quote_leg": "USDG",
+    "stock_bucket": "",
+    "receipt_qty": "2091517643651857630242242",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 0,
+        "tags": [
+          "usdg"
+        ],
+        "word": "000000007bdd0000040afd7b5fc5360d0400a0fd4f2af552add042d716f1d168"
+      },
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "0000000000000000000000006918ecc39996dae959fbb7aab1f6e926f285ebd4"
+      }
+    ]
+  },
+  {
+    "file": "2cb2_buy_2.bin",
+    "hash": "0x35dd7d9cd2781303eefc2807c4876fb3e786c94624a3736f0765adfac8a97e80",
+    "token": "0x7185780c3908e9dcbcc388a80193c8ee73c3237d",
+    "is_sell": false,
+    "meme_qty": "933146581616716676811294",
+    "quote_leg": "stock",
+    "stock_bucket": "NVDA",
+    "receipt_qty": "933146581616716676811294",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 0,
+        "tags": [
+          "stock"
+        ],
+        "word": "0000000002e0000004098167d0601ce157db5bdc3162bbac2a2c8af5320d9eec"
+      },
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "0000000000000000000000007185780c3908e9dcbcc388a80193c8ee73c3237d"
+      }
+    ]
+  },
+  {
+    "file": "2cb2_buy_3.bin",
+    "hash": "0x06f3966ab94ba9a388e7d05be7bdf48a9c1135bed1c7a588e74f7a1ce1a8478a",
+    "token": "0x181f9463b85c8d40ce9ed4eb64b42fdde7824ff5",
+    "is_sell": false,
+    "meme_qty": "1528157589291543832127254",
+    "quote_leg": "meme_only",
+    "stock_bucket": "",
+    "receipt_qty": "1528157589291543832127254",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "000000000000000000000000181f9463b85c8d40ce9ed4eb64b42fdde7824ff5"
+      }
+    ]
+  },
+  {
+    "file": "2cb2_sell_1.bin",
+    "hash": "0xc47aa9eec745f908eedd39ab55bab5bce39ce9eda3ead4a879ac4a77bb06bef7",
+    "token": "0x0a574aae41da077713ba32aa05ca151c8759e2f6",
+    "is_sell": true,
+    "meme_qty": "103026583749040243054126",
+    "quote_leg": "USDG",
+    "stock_bucket": "",
+    "receipt_qty": "103026583749040243054126",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 0,
+        "tags": [
+          "usdg"
+        ],
+        "word": "000000002b600100040533c85fc5360d0400a0fd4f2af552add042d716f1d168"
+      },
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "0000000000000000000000000a574aae41da077713ba32aa05ca151c8759e2f6"
+      }
+    ]
+  },
+  {
+    "file": "2cb2_sell_2.bin",
+    "hash": "0xbcdc702ab468cd910c2f19aba4323b20b960603e72be2be5102f2a0894b58f43",
+    "token": "0xe71eb7d4ba73ee27bb1c262c0a7594ae67594862",
+    "is_sell": true,
+    "meme_qty": "492228165473006748800741",
+    "quote_leg": "stock",
+    "stock_bucket": "NVDA",
+    "receipt_qty": "492228165473006748800741",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 0,
+        "tags": [
+          "stock"
+        ],
+        "word": "000000001e0d010004039572d0601ce157db5bdc3162bbac2a2c8af5320d9eec"
+      },
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "000000000000000000000000e71eb7d4ba73ee27bb1c262c0a7594ae67594862"
+      }
+    ]
+  },
+  {
+    "file": "2cb2_sell_3.bin",
+    "hash": "0x5594606fb5ebef40186c61d92551abf2e486f1cfc5117172ce4bb05c86861af4",
+    "token": "0xeeb6719173e4ebfc662041b699a501f75225765e",
+    "is_sell": true,
+    "meme_qty": "922863161795999380290285",
+    "quote_leg": "meme_only",
+    "stock_bucket": "",
+    "receipt_qty": "922863161795999380290285",
+    "n_words": 9,
+    "word_hits": [
+      {
+        "i": 1,
+        "tags": [
+          "token"
+        ],
+        "word": "000000000000000000000000eeb6719173e4ebfc662041b699a501f75225765e"
+      }
+    ]
+  }
+]

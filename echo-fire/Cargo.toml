@@ -1,0 +1,16 @@
+[package]
+name = "echo-fire"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+alloy = { version = "0.3", default-features = false, features = ["signer-local"] }
+base64 = "0.22"
+mirror = { path = "../mirror" }
+serde_json = "1"
+tiny-keccak = { version = "2", features = ["keccak"] }
+tungstenite = { version = "0.24", features = ["native-tls"] }
+
+[[bin]]
+name = "echo-fire"
+path = "src/bin/echo-fire.rs"

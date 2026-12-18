@@ -1,0 +1,21 @@
+[Unit]
+Description=Pons sleeper copier (detect / arm / fire / dashboard)
+Wants=sleeper-feed.service
+After=sleeper-feed.service network-online.target
+
+[Service]
+Type=simple
+User=sleeper
+WorkingDirectory=/opt/radar/sleeper
+EnvironmentFile=/var/lib/sleeper/sleeper.env
+ExecStart=/opt/radar/sleeper/.venv/bin/python -m app
+Restart=always
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sleeper
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

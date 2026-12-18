@@ -1,0 +1,15 @@
+[Unit]
+Description=Nightly Memecoin Radar PostgreSQL backup to S3
+After=docker.service radar.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/radar
+ExecStart=/opt/radar/deploy/backup-db.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+TimeoutStartSec=300

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Memecoin Radar production health probe every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+RandomizedDelaySec=15s
+Persistent=true
+Unit=radar-healthcheck.service
+
+[Install]
+WantedBy=timers.target

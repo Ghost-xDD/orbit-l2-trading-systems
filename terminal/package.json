@@ -1,0 +1,9 @@
+{
+  "name": "radar-terminal",
+  "private": true,
+  "scripts": { "dev": "next dev -p 3000", "build": "next build", "start": "next start", "bot": "tsx bot/telegram.ts" },
+  "dependencies": {
+    "next": "^15", "react": "^19", "react-dom": "^19", "pg": "^8", "grammy": "^1"
+  },
+  "devDependencies": { "typescript": "^5", "@types/react": "^19", "@types/node": "^22", "@types/pg": "^8", "ws": "^8", "@types/ws": "^8", "tsx": "^4" }
+}

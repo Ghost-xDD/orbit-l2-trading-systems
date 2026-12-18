@@ -1,0 +1,170 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: radar
+      POSTGRES_DB: radar
+    ports: ["5432:5432"]
+    volumes: ["radar_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+  core:
+    build: ./core
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://radar:radar@db:5432/radar
+      SERVER_BIND: 0.0.0.0:8080
+      ALCHEMY_WS: ${ALCHEMY_WS:?set in .env, see deploy/fetch-secrets.sh}
+      ALCHEMY_RPC: ${ALCHEMY_RPC:?set in .env, see deploy/fetch-secrets.sh}
+      SEQUENCER_FEED_WS: ${SEQUENCER_FEED_WS:?set in .env, see deploy/fetch-secrets.sh}
+      SEQUENCER_RPC: ${SEQUENCER_RPC:-https://sequencer.mainnet.chain.robinhood.com}
+      COPY_FIXED_GAS_LIMIT: ${COPY_FIXED_GAS_LIMIT:-800000}
+      PUBLIC_RPC: ${PUBLIC_RPC:?set in .env, see deploy/fetch-secrets.sh}
+      RUST_LOG: ${RUST_LOG:-info}
+      OUTCOME_BATCH_MAX: ${OUTCOME_BATCH_MAX:-20}
+      OUTCOME_EVAL_TIMEOUT_SECS: ${OUTCOME_EVAL_TIMEOUT_SECS:-10}
+      # Analytics outcome tracker master switch. Set false to pause the Phase-2
+      # tuning-dataset re-sims for cost control — no live-trading/safety impact.
+      OUTCOME_TRACKER_ENABLED: ${OUTCOME_TRACKER_ENABLED:-true}
+      PAPER_AUTO_ENTRY: ${PAPER_AUTO_ENTRY:-true}
+      PAPER_AUTO_MIN_SCORE: ${PAPER_AUTO_MIN_SCORE:-55}
+      # Entry-MC floor (docs/EDGE-ANALYSIS.md §13, migration 0013). Live-only
+      # (n=333) trade history: <5k-USD-equivalent entries (~2.7 WETH at the
+      # implied rate used in that analysis) net -0.0045 WETH (27.0% win rate)
+      # vs the rest, driven by rug concentration at that size, not a
+      # score-catchable pattern (score has zero MC-related terms). This is a
+      # cheap, low-forfeit tail-cut (16.3% of winner-WETH, 18.9% of volume) —
+      # NOT the full 20k-50k "sweet spot" gate the same section found and
+      # explicitly recommends against shipping (that one forfeits 61.6% of
+      # winner-WETH for a much smaller net gain). Revisit only by re-running
+      # §13's full battery (confounds, hold-time, ROI% mean+median,
+      # significance, winner-forfeit trade-off) on fresh data.
+      ENTRY_MIN_MC_WETH: ${ENTRY_MIN_MC_WETH:-2.7}
+      # TP1-continuation add (docs/EDGE-ANALYSIS.md §14). Enabled directly at
+      # the operator's call, skipping the paper-mode pilot §14 recommended —
+      # accepted deliberately because the design is self-funded (sized off
+      # the TP1 rung's own realized WETH, never fresh capital), so the
+      # downside is bounded to "give back today's TP1 profit on that rung,"
+      # not "more capital at risk than the position already had." Starting
+      # values, not fit to data: reinvest 50% of the TP1 rung's proceeds;
+      # skip the add once price is already >=70% of the way from TP1 (2x) to
+      # TP2 (3x).
+      TP1_ADD_REINVEST_PCT: ${TP1_ADD_REINVEST_PCT:-0.5}
+      TP1_ADD_MAX_ENTRY_MULT: ${TP1_ADD_MAX_ENTRY_MULT:-2.7}
+      MAX_CONCURRENT_POSITIONS: ${MAX_CONCURRENT_POSITIONS:-4}
+      # Time-based backstop: force-exit any position still open this long. 30min
+      # (was the 6h code default) for the fast momentum-scout strategy — a scout
+      # that hasn't hit TP/trailing/stop by then is dead money. Also limits how
+      # long an orphaned position sits before *some* exit path fires.
+      MAX_HOLD_SECS: ${MAX_HOLD_SECS:-1800}
+      # Cadence of the expensive honeypot re-sim while holding a LIVE position.
+      # The cheap liquidity-pull check still runs every 3s; only the storage-
+      # heavy sell re-simulation is throttled to this. Was effectively 3s per
+      # position (paper included) and ~90% of the Alchemy CU bill. 30s keeps
+      # mid-hold honeypot coverage (un-exitable anyway, so lag is PnL-neutral;
+      # the price-driven stop-loss bounds any false positive).
+      RUG_RESIM_INTERVAL_SECS: ${RUG_RESIM_INTERVAL_SECS:-30}
+      # M5 (small-stakes live). HOT_WALLET_KEY/SWAPPER_ADDRESS fail loudly if
+      # unset rather than silently no-op'ing (matches Config::hot_wallet_key's
+      # doc comment). The five *_WEI defaults below were re-derived 2026-07-13
+      # for a $100 bankroll (see docs/STATUS.md's "exposure defaults
+      # re-derived..." follow-up), then scaled down 3x on 2026-07-14 (operator
+      # call, no incident) while preserving that pass's ratios: confirm_add =
+      # scout_entry; per_token_max = 2x scout_entry (scout+one add); max_total
+      # = 4x per_token_max (= max_concurrent_positions); daily_loss_breaker =
+      # 5x scout_entry (observed worst losing streak).
+      HOT_WALLET_KEY: ${HOT_WALLET_KEY:?set in .env, see deploy/fetch-secrets.sh}
+      SWAPPER_ADDRESS: ${SWAPPER_ADDRESS:?set in .env, see deploy/fetch-secrets.sh}
+      SCOUT_ENTRY_WEI: ${SCOUT_ENTRY_WEI:-1000000000000000}
+      CONFIRM_ADD_WEI: ${CONFIRM_ADD_WEI:-1000000000000000}
+      PER_TOKEN_MAX_WEI: ${PER_TOKEN_MAX_WEI:-2000000000000000}
+      MAX_TOTAL_AT_RISK_WEI: ${MAX_TOTAL_AT_RISK_WEI:-8000000000000000}
+      DAILY_LOSS_BREAKER_WEI: ${DAILY_LOSS_BREAKER_WEI:-5000000000000000}
+      # Outer slippage bound on a live BUY only. Sells now walk the escalating
+      # EXIT_SLIPPAGE_LADDER_BPS (300 -> 1000 -> 2500 -> 10000), widening on
+      # each Slippage() revert so a total-liquidity-pull rug can always dump out
+      # at the widest rung (docs/BUGS.md #2 — the real fix for the position #294
+      # incident, replacing the temporary 9900 bump). Keep this at a sane 2500;
+      # the loose value must NOT come back now that the ladder handles rug exits.
+      # NOTE: /radar/prod/MAX_SLIPPAGE_BPS in SSM is still 9900 from the
+      # incident — revert it to 2500 (buys should not accept 99% slippage).
+      MAX_SLIPPAGE_BPS: ${MAX_SLIPPAGE_BPS:-2500}
+      # Bearer token guarding /control/* + /wallet/balance (empty = unauthenticated
+      # — see docs/superpowers/specs/2026-07-13-dashboard-telegram-admin-design.md).
+      # Both the core and bot container are confirmed externally reachable
+      # (docs/DEPLOYMENT.md), so this MUST be set in production.
+      RADAR_ADMIN_TOKEN: ${RADAR_ADMIN_TOKEN:-}
+      # Venue-agnostic route resolution (2026-07-24/26 plans). The ONLY V4
+      # constant this codebase hardcodes — empty (default) caps V4 routes at
+      # RouteConfidence::Observed (detection/telemetry only, no PoolKey
+      # resolution, no sim, no paper positions — see
+      # `Config::v4_pool_manager`'s doc comment in core/src/config.rs).
+      # Verified live 2026-07-26 against the reference CARCAT pool.
+      V4_POOL_MANAGER: ${V4_POOL_MANAGER:-}
+      # Deployed RadarSwapperV4 (Phase 2). Empty means the revm sim path
+      # (venues::sim::simulate_v4_round_trip) can't run, so V4 paper
+      # positions never open even with control.copy_allow_v4 on. Deployed
+      # to prod on 2026-07-26; see core/.env.example for the address.
+      SWAPPER_V4_ADDRESS: ${SWAPPER_V4_ADDRESS:-}
+      # Deployed RadarSwapperV2 (2026-07-30). Empty means no V2 live float /
+      # execute path; Hot↔V2 transfers and copy_v2_live_enter refuse until set.
+      # Same empty-safe convention as SWAPPER_V4_ADDRESS.
+      SWAPPER_V2_ADDRESS: ${SWAPPER_V2_ADDRESS:-}
+      # Optional GMGN OpenAPI exist-auth key — token-symbol fallback when
+      # on-chain symbol() misses. Empty = on-chain only (safe default).
+      GMGN_API_KEY: ${GMGN_API_KEY:-}
+    ports: ["8080:8080"]
+    restart: always
+
+  terminal:
+    build:
+      context: ./terminal
+      target: dashboard
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://radar:radar@db:5432/radar
+      NODE_ENV: production
+      CORE_HTTP: http://core:8080
+      # Must match the core's RADAR_ADMIN_TOKEN or the dashboard's server-side
+      # /wallet/balance + /api/admin/* proxy calls (terminal/lib/core.ts)
+      # start 401ing.
+      RADAR_ADMIN_TOKEN: ${RADAR_ADMIN_TOKEN:-}
+      # Gates the WHOLE dashboard (incl. the Live Ops panel's write actions)
+      # behind HTTP Basic Auth — see terminal/middleware.ts. Empty (default)
+      # disables the gate entirely; the dashboard is publicly reachable on
+      # port 80 with zero auth until both are set. See docs/DEPLOYMENT.md.
+      DASHBOARD_BASIC_AUTH_USER: ${DASHBOARD_BASIC_AUTH_USER:-}
+      DASHBOARD_BASIC_AUTH_PASS: ${DASHBOARD_BASIC_AUTH_PASS:-}
+    ports: ["80:3000"]
+    restart: always
+
+  bot:
+    build:
+      context: ./terminal
+      target: bot
+    depends_on:
+      - core
+    environment:
+      DATABASE_URL: postgres://radar:radar@db:5432/radar
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:?set in .env, see deploy/fetch-secrets.sh}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:?set in .env, see deploy/fetch-secrets.sh}
+      CORE_WS: ws://core:8080/ws
+      CORE_HTTP: http://core:8080
+      ALERT_MIN_SCORE: ${ALERT_MIN_SCORE:-75}
+      # Must match the core's RADAR_ADMIN_TOKEN or every control command
+      # (/kill, /resume, /mode, /forceclose, approve/reject buttons) starts
+      # getting 401s the moment the core's token is set.
+      RADAR_ADMIN_TOKEN: ${RADAR_ADMIN_TOKEN:-}
+    restart: always
+
+volumes: { radar_pg: {} }

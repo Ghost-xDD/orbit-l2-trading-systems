@@ -1,0 +1,66 @@
+{
+  "nitro": {
+    "sequence_path": "messages[].sequenceNumber",
+    "timestamp_path": "messages[].message.message.header.timestamp",
+    "l1_block_path": "messages[].message.message.header.blockNumber",
+    "l2_block_number": "On Robinhood, sequenceNumber is the L2 block number (Nitro genesis 0).",
+    "l2Msg_path": "messages[].message.message.l2Msg",
+    "source": "https://docs.arbitrum.io/run-arbitrum-node/sequencer/read-sequencer-feed plus chainstacklabs/robinhood-chain-sequencer-feed"
+  },
+  "snipe_tax": {
+    "formula": "0 if elapsed >= snipeTaxSeconds else snipeTaxStartBps >> ((elapsed * 14) // snipeTaxSeconds)",
+    "factory_selectors": {
+      "snipeTaxStartBps": "0x50e25ac2",
+      "snipeTaxSeconds": "0x6783774b"
+    },
+    "live_factory": {
+      "start_bps": 9900,
+      "seconds": 3,
+      "observed_utc": "2026-08-28"
+    },
+    "decay": {
+      "0": 9900,
+      "1": 618,
+      "2": 19,
+      "3": 0
+    },
+    "cap": "if snipe_bps > 0: snipe_bps = min(snipe_bps, 10000 - fee_bps - creator_tax_bps - 100)",
+    "keyed_to": "token recipient, not msg.sender",
+    "curve_view": "currentSnipeTaxBps(address recipient)"
+  },
+  "curve_quote": {
+    "bps": 10000,
+    "amount_out_contract": "tokensOut = tokenReserve - k // (quoteReserve + netIn) with k = phantomQuote * totalSupply",
+    "amount_out_docs_equiv": "(netIn * tokenReserve) // (quoteReserve + netIn) \u2014 prefer contract k-division for exact match",
+    "buy_fees_off_input": "netIn = quoteIn - fee - creatorTax - snipeTax; each = (spent * bps) // 10000",
+    "sell_fees_off_output": "quoteOut = amountOut(tokensIn, tokenReserve, quoteReserve) - fee - creatorTax; no snipe",
+    "clamp": "maxNetIn = graduationThreshold - realQuoteReserve; if netIn > maxNetIn, recompute usedGross and refund",
+    "min_out": "docs: rate-based on clamped fills; size minTokensOut from quoted rate * slippage_pct"
+  },
+  "pins": {
+    "chain_id": 4663,
+    "launch_and_buy": "0xe33e9e479df8802cb0866d5d05258bec4cf62948",
+    "selector_launch_and_buy": "0xf85f8e41",
+    "selector_buy": "0x59a87bc1",
+    "selector_sell": "0xd04c6983",
+    "launch_deployer": "0x3711cea4feade896c913c68f01eda97cb06d1a42",
+    "factory": "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e",
+    "meme_hook": "0xe5e702641ea86f4ae6cc3cdaed2b886f976be044",
+    "config_0_economics": "0xa9fc75d4203a33fe660e8fa32c74c3aa41c1fda4bf23d3a39b6bc22a1f8b1ca7",
+    "supply": "1000000000000000000000000000",
+    "curve_fee_bps": 100,
+    "phantom_quote": "1680000000000000000",
+    "graduation_threshold": "4200000000000000000"
+  },
+  "term_create2": {
+    "from": "0x16F791becC3091037b337504bA5cE62C06EB5dfB",
+    "token": "0x8a3DB67eF14e58d2A7c1c2f609f14c8C184705bB",
+    "curve": "0x564E6853531D5b007C1c60aeC7784B4F4c251D64"
+  },
+  "goodnight_create2": {
+    "from": "0x3bbcac14d26ed047ea8239bdfc1b54612890dc4f",
+    "token": "0x8d59c1ffde1df0a687b53739ed9a20dece2d6b1c",
+    "curve": "0x6621f70872b35384b153c8c24b677b940b94a521",
+    "note": "launchToken, not launchAndBuy"
+  }
+}

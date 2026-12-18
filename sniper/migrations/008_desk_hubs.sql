@@ -1,0 +1,25 @@
+ALTER TABLE senders ADD COLUMN source TEXT NOT NULL DEFAULT 'manual';
+ALTER TABLE senders ADD COLUMN drip_from TEXT;
+ALTER TABLE senders ADD COLUMN drip_eth REAL;
+ALTER TABLE senders ADD COLUMN last_event TEXT;
+ALTER TABLE senders ADD COLUMN armed_at TEXT;
+
+CREATE TABLE IF NOT EXISTS hubs (
+  address TEXT PRIMARY KEY,
+  enabled INTEGER NOT NULL,
+  label TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS hoppers (
+  address TEXT PRIMARY KEY,
+  via TEXT NOT NULL,
+  drip_eth REAL NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  message TEXT NOT NULL
+);

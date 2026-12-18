@@ -1,0 +1,12 @@
+[Unit]
+Description=Run sleeper health probe every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+RandomizedDelaySec=10s
+Persistent=true
+Unit=sleeper-healthcheck.service
+
+[Install]
+WantedBy=timers.target

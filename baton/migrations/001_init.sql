@@ -1,0 +1,38 @@
+CREATE TABLE IF NOT EXISTS hot_wallets (
+  pubkey TEXT PRIMARY KEY,
+  role TEXT NOT NULL,
+  hop_amount INTEGER,
+  started_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS armed_mints (
+  mint TEXT PRIMARY KEY,
+  curve TEXT,
+  launcher TEXT NOT NULL,
+  ts INTEGER NOT NULL,
+  already_bought INTEGER NOT NULL DEFAULT 0,
+  already_attempted INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS positions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  mint TEXT NOT NULL,
+  pool TEXT NOT NULL,
+  status TEXT NOT NULL,
+  exit_json TEXT NOT NULL,
+  marks_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tape (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  mint TEXT,
+  payload TEXT
+);

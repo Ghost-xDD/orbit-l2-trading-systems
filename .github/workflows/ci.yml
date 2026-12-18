@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-tests:
+    name: Rust Unit Tests (${{ matrix.crate }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate:
+          - mirror
+          - echo-fire
+          - core
+          - sniper
+          - pump
+          - dafc
+          - desk
+          - pons-grad
+          - baton
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.crate }}
+      - name: Run offline library tests
+        working-directory: ${{ matrix.crate }}
+        run: cargo test --lib
+
+  python-tests:
+    name: Python Suites (mirror dash & sleeper)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sleeper test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./sleeper[dev]"
+      - name: Run mirror dashboard unit tests
+        run: python3 mirror/test_dash.py
+      - name: Run sleeper pytest suite
+        working-directory: sleeper
+        run: pytest -q
